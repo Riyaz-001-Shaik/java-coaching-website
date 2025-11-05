@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Java Coaching — Riyaz Shaik</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --primary:#0b4da1;
+      --accent:#00a3a3;
+      --muted:#6b7280;
+      --glass: rgba(11,77,161,0.06);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.45}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--primary);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    .kicker{display:inline-block;padding:6px 10px;background:var(--glass);border-radius:999px;color:var(--primary);font-weight:700;margin-bottom:18px}
+    h1{font-size:28px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .actions{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer;border:none}
+    .btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff);padding:18px;border-radius:16px;box-shadow:0 10px 30px rgba(11,77,161,0.06)}
+
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .feature{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04);display:flex;gap:12px;align-items:flex-start}
+    .feature .ico{width:44px;height:44px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--primary)}
+    .feature h4{margin:0;font-size:15px}
+    .feature p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* about */
+    .about{display:flex;gap:22px;align-items:center;margin:36px 0;padding:18px;background:linear-gradient(90deg,rgba(11,77,161,0.04),transparent);border-radius:14px}
+    .about img{width:160px;height:160px;border-radius:12px;object-fit:cover;border:6px solid #fff;box-shadow:0 10px 30px rgba(11,77,161,0.08)}
+    .ey-badge{display:inline-block;padding:6px 10px;border-radius:10px;background:#fff;color:var(--primary);font-weight:700;margin-top:8px}
+
+    /* courses */
+    .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .course{background:var(--card);padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .course .ico{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:white;font-weight:700}
+    .course h5{margin:0;font-size:15px}
+
+    /* pricing */
+    .pricing{display:flex;gap:18px;align-items:center;justify-content:space-between;margin:28px 0}
+    .price-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(11,77,161,0.06);width:320px}
+    .price{font-size:28px;color:var(--primary);font-weight:800}
+
+    /* contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-bottom:28px}
+    form{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    label{display:block;font-weight:700;font-size:13px;margin-top:12px}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;margin-top:8px}
+    .send{margin-top:12px}
+
+    footer{padding:18px 0;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .courses-grid{grid-template-columns:repeat(2,1fr)}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+      .pricing{flex-direction:column;align-items:flex-start}
+    }
+    @media(max-width:640px){
+      .courses-grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* reveal animation */
+    .fade-up{opacity:0;transform:translateY(12px);transition:all 600ms cubic-bezier(.2,.9,.2,1)}
+    .fade-up.in{opacity:1;transform:none}
+    .pulse{animation:pulse 2.6s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    /* whatsapp floating button */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 28px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .whatsapp-float:hover { transform: scale(1.05); background-color: #20ba5a; }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 300ms ease;
+      font-weight:600;
+    }
+    .toast.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <div class="mark">JS</div>
+        <div>
+          <div style="font-weight:800">Riyaz Shaik</div>
+          <div style="font-size:12px;color:var(--muted)">Online Java Coaching</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Enroll Now</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div>
+        <span class="kicker">Now open — Limited seats</span>
+        <h1 class="fade-up">Become a confident Java developer — practical, project-based coaching</h1>
+        <p class="lead fade-up">From Java core to Spring & modern enterprise development. 1-to-1 mentoring, real projects, interview prep, and deployment-ready skills.</p>
+
+        <div class="actions fade-up">
+          <a class="btn" href="#courses"><i class="fa-solid fa-book-open"></i> View Topics</a>
+          <a class="btn btn-outline" href="#contact"><i class="fa-solid fa-phone"></i> Call: 8919991682</a>
+        </div>
+
+        <div class="features" style="margin-top:20px">
+          <div class="feature fade-up">
+            <div class="ico"><i class="fa-solid fa-briefcase"></i></div>
+            <div><h4>Industry Experience</h4><p>3 years at EY — real enterprise exposure</p></div>
+          </div>
+          <div class="feature fade-up">
+            <div class="ico"><i class="fa-solid fa-project-diagram"></i></div>
+            <div><h4>Project Based</h4><p>Build real features and microservices</p></div>
+          </div>
+          <div class="feature fade-up">
+            <div class="ico"><i class="fa-solid fa-certificate"></i></div>
+            <div><h4>Career Support</h4><p>Interview questions & resume tips</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card pulse" style="text-align:left">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div><strong>Next batch</strong><div style="font-size:13px;color:var(--muted)">Starts: Flexible</div></div>
+          <div style="font-size:12px;color:var(--muted)">Seats left: 15</div>
+        </div>
+
+        <div style="margin-bottom:8px"><strong>Course fee</strong></div>
+        <div class="price">₹10,000</div>
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">Pay once — full access to course materials, recorded sessions & 2 mock interviews.</div>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <a class="btn" href="#contact">Enroll</a>
+          <a class="btn btn-outline" href="#courses">Curriculum</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <!-- Use your local image filename (place the image in the same folder as this HTML) -->
+      <img src="Riyaz_Image_HD.jpg" alt="Riyaz Shaik Photo"/>
+      <div class="meta">
+        <h3>Hi, I'm Riyaz Shaik</h3>
+        <p style="color:var(--muted)">Software Developer with 3+ years' experience at EY, focusing on backend systems, Java microservices, and enterprise integrations. I teach practical Java with an emphasis on real-world projects and interview readiness.</p>
+        <div class="ey-badge">EY — Software Developer (3+ years)</div>
+
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+          <a class="btn" href="tel:8919991682"><i class="fa-solid fa-phone"></i> 8919991682</a>
+          <a class="btn btn-outline" href="#contact">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses">
+      <h2 style="margin:0 0 12px">Course Topics</h2>
+      <p style="color:var(--muted);margin:0 0 12px">Comprehensive curriculum from fundamentals to advanced Spring ecosystem.</p>
+
+      <div class="courses-grid">
+        <div class="course"><div class="ico"><i class="fa-solid fa-code"></i></div><div><h5>Java Core (Basics)</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-gears"></i></div><div><h5>Advanced Java</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-cubes"></i></div><div><h5>Maven</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-database"></i></div><div><h5>JDBC</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-sitemap"></i></div><div><h5>Hibernate</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-network-wired"></i></div><div><h5>Spring Framework</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-layer-group"></i></div><div><h5>Spring — All Concepts</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-network-wired"></i></div><div><h5>REST using Spring</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-database"></i></div><div><h5>Spring Data JPA</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-lock"></i></div><div><h5>Security & JWT</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-shield-halved"></i></div><div><h5>Spring AOP</h5></div></div>
+        <div class="course"><div class="ico"><i class="fa-solid fa-robot"></i></div><div><h5>Spring AI & More</h5></div></div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing">
+      <div>
+        <h3>Why join this batch?</h3>
+        <ul style="color:var(--muted)">
+          <li>Hands-on projects and portfolio-ready features</li>
+          <li>Small batch — personalised attention</li>
+          <li>Interview preparation & mock interviews</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <h3>One-time fee</h3>
+        <div class="price">₹10,000</div>
+        <p style="color:var(--muted)">Flexible payment options available. Contact to know details.</p>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <a class="btn" href="#contact">Enroll Now</a>
+          <a class="btn btn-outline" href="#contact">Message</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <form id="contactForm">
+        <h3>Get in touch / Enroll</h3>
+        <p style="color:var(--muted);">Send a message or call directly at <strong>8919991682</strong>.</p>
+
+        <label for="name">Name</label>
+        <input id="name" required />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" required></textarea>
+
+        <button class="btn send" type="submit">Send message</button>
+      </form>
+
+      <aside style="align-self:start">
+        <div style="background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)">
+          <h4>Contact details</h4>
+          <p style="margin:6px 0"><strong>Phone:</strong> <a href="tel:8919991682">8919991682</a></p>
+          <p style="margin:6px 0"><strong>Fee:</strong> ₹10,000</p>
+          <p style="margin:6px 0"><strong>Batch:</strong> Small groups / 1:1 available</p>
+        </div>
+
+        <div style="margin-top:12px;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)">
+          <h4>Quick FAQ</h4>
+          <p style="color:var(--muted);margin:6px 0">Classes: Weeknights & weekend options. Recordings available for missed sessions.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      © 2025 Riyaz Shaik — Java Coaching • Built for learners
+    </footer>
+  </div>
+
+  <!-- WhatsApp Floating Button -->
+  <a id="whatsappFloat" class="whatsapp-float" title="Chat on WhatsApp" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Toast container -->
+  <div id="toast" class="toast">Message prepared — opening WhatsApp...</div>
+
+  <script>
+    // Set your WhatsApp number here in international format (country code + number, no + or 00)
+    const WHATSAPP_NUMBER = "918919991682"; // India: 91 + 8919991682
+
+    // Configure the floating whatsapp anchor to open simple 'Hi' when clicked
+    const wpFloat = document.getElementById('whatsappFloat');
+    wpFloat.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi')}`;
+
+    // Show toast helper
+    function showToast(msg = 'Message prepared — opening WhatsApp...') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(()=> t.classList.remove('show'), 3000);
+    }
+
+    // Reveal-on-scroll for elements with .fade-up
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in') });
+    },{threshold:0.15});
+    document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+    // Handle contact form: open WhatsApp chat with the submitted info
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        showToast('Please fill all fields.');
+        return;
+      }
+
+      // Build a friendly message for WhatsApp
+      const text = `Hi Riyaz, I am ${name} (${email}). ${message}`;
+      const encoded = encodeURIComponent(text);
+
+      // Show toast and open WhatsApp (new tab)
+      showToast();
+      const wpUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      window.open(wpUrl, '_blank');
+      form.reset();
+    });
+
+    // Make phone number clickable for devices
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+      a.addEventListener('click', () => {
+        // optional: show toast on click too
+      });
+    });
+
+    // Accessibility: keyboard opening of float (Enter/Space)
+    wpFloat.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        window.open(wpFloat.href, '_blank');
+      }
+    });
+  </script>
+</body>
+</html>
